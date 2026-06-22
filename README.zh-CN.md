@@ -18,7 +18,7 @@
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/t1yOS/t1y-sdk-swift.git", from: "1.0.0")
+    .package(url: "https://github.com/t1yOS/t1y-sdk-swift.git", from: "1.0.1")
 ]
 ```
 
@@ -50,7 +50,7 @@ try await client.db.collection("users").insertOne([
     "name": "张三",
     "age": 25,
     "active": true,
-    "customTimeAt": timeNow.Now(),
+    "customTimeAt": T1YType.time.now(),
 ])
 ```
 
@@ -168,32 +168,32 @@ import T1YOS
 
 try await db.insertOne([
     // ObjectID 引用
-    "userId": try ObjectID("507f1f77bcf86cd799439011"),
+    "userId": try T1YType.objectID("507f1f77bcf86cd799439011"),
 
     // 日期类型
-    "birthday": Date("2000-01-01T00:00:00Z"),
-    "eventTime": DateTime("2024-06-15T14:30:00Z"),
-    "loginAt": Timestamp(1705312200),
+    "birthday": T1YType.date("2000-01-01T00:00:00Z"),
+    "eventTime": T1YType.dateTime("2024-06-15T14:30:00Z"),
+    "loginAt": T1YType.timestamp(1705312200),
 
     // 数值类型
-    "active": Boolean(true),
-    "quantity": Integer(42),
-    "bigNumber": Bigint(9007199254740991),
-    "rating": Float(4.5),
-    "preciseValue": Double(3.141592653589793),
+    "active": T1YType.boolean(true),
+    "quantity": T1YType.integer(42),
+    "bigNumber": T1YType.bigint(9007199254740991),
+    "rating": T1YType.float(4.5),
+    "preciseValue": T1YType.double(3.141592653589793),
 
     // 结构化类型
-    "tags": Array(["swift", "ios"]),
-    "metadata": Map(["theme": "dark", "lang": "zh"]),
-    "history": MapArray([["action": "login"], ["action": "logout"]]),
+    "tags": T1YType.array(["swift", "ios"]),
+    "metadata": T1YType.map(["theme": "dark", "lang": "zh"]),
+    "history": T1YType.mapArray([["action": "login"], ["action": "logout"]]),
 
     // 空值
-    "deletedAt": Null,    // 服务端转为 nil
-    "middleName": None,   // 服务端转为 nil
+    "deletedAt": T1YType.null,    // 服务端转为 nil
+    "middleName": T1YType.none,   // 服务端转为 nil
 
     // 服务端时间辅助
-    "customTimeAt": timeNow.Now(),       // 服务端的 time.Now()
-    "unixCreatedAt": timeNow.NowUnix(),  // 服务端的 time.Now().Unix()
+    "customTimeAt": T1YType.time.now(),       // 服务端的 time.Now()
+    "unixCreatedAt": T1YType.time.nowUnix(),  // 服务端的 time.Now().Unix()
 ])
 ```
 
@@ -290,26 +290,28 @@ signature = HMAC-SHA256(secretKey, message)
 
 ### 特殊类型函数
 
-| 函数                    | 说明                                |
-| ----------------------- | ----------------------------------- |
-| `ObjectID(_:)`          | 创建 ObjectID 标记（24 位十六进制） |
-| `Date(_:)`              | 创建 Date 标记                      |
-| `DateTime(_:)`          | 创建 DateTime 标记                  |
-| `Timestamp(_:)`         | 创建 Timestamp 标记（Unix 秒）      |
-| `Boolean(_:)`           | 创建 Boolean 标记                   |
-| `Integer(_:)`           | 创建 Integer 标记                   |
-| `Bigint(_:)`            | 创建 Bigint 标记                    |
-| `Float(_:)`             | 创建 Float 标记                     |
-| `Double(_:)`            | 创建 Double 标记                    |
-| `Array(_:)`             | 创建 Array 标记                     |
-| `Map(_:)`               | 创建 Map 标记                       |
-| `MapArray(_:)`          | 创建 MapArray 标记                  |
-| `Null` / `None` / `Nil` | 空值标记（服务端转为 nil）          |
-| `Empty`                 | 空值标记                            |
-| `Undefined`             | 未定义值标记                        |
-| `timeNow.Now()`         | 服务端 time.Now() 标记              |
-| `timeNow.NowUnix()`     | 服务端 time.Now().Unix() 标记       |
-| `timeNow.NowUnixNano()` | 服务端 time.Now().UnixNano() 标记   |
+所有类型标记通过 `T1YType` 命名空间访问：
+
+| 函数                         | 说明                                |
+| ---------------------------- | ----------------------------------- |
+| `T1YType.objectID(_:)`       | 创建 ObjectID 标记（24 位十六进制） |
+| `T1YType.date(_:)`           | 创建 Date 标记                      |
+| `T1YType.dateTime(_:)`       | 创建 DateTime 标记                  |
+| `T1YType.timestamp(_:)`      | 创建 Timestamp 标记（Unix 秒）      |
+| `T1YType.boolean(_:)`        | 创建 Boolean 标记                   |
+| `T1YType.integer(_:)`        | 创建 Integer 标记                   |
+| `T1YType.bigint(_:)`         | 创建 Bigint 标记                    |
+| `T1YType.float(_:)`          | 创建 Float 标记                     |
+| `T1YType.double(_:)`         | 创建 Double 标记                    |
+| `T1YType.array(_:)`          | 创建 Array 标记                     |
+| `T1YType.map(_:)`            | 创建 Map 标记                       |
+| `T1YType.mapArray(_:)`       | 创建 MapArray 标记                  |
+| `T1YType.null` / `.none`     | 空值标记（服务端转为 nil）          |
+| `T1YType.empty`              | 空值标记                            |
+| `T1YType.undefined`          | 未定义值标记                        |
+| `T1YType.time.now()`         | 服务端 time.Now() 标记              |
+| `T1YType.time.nowUnix()`     | 服务端 time.Now().Unix() 标记       |
+| `T1YType.time.nowUnixNano()` | 服务端 time.Now().UnixNano() 标记   |
 
 ### 加密工具函数
 

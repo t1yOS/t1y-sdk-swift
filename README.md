@@ -18,7 +18,7 @@ Add T1YOS to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/t1yOS/t1y-sdk-swift.git", from: "1.0.0")
+    .package(url: "https://github.com/t1yOS/t1y-sdk-swift.git", from: "1.0.1")
 ]
 ```
 
@@ -50,7 +50,7 @@ try await client.db.collection("users").insertOne([
     "name": "Alice",
     "age": 25,
     "active": true,
-    "customTimeAt": timeNow.Now(),
+    "customTimeAt": T1YType.time.now(),
 ])
 ```
 
@@ -168,32 +168,32 @@ import T1YOS
 
 try await db.insertOne([
     // ObjectID reference
-    "userId": try ObjectID("507f1f77bcf86cd799439011"),
+    "userId": try T1YType.objectID("507f1f77bcf86cd799439011"),
 
     // Date types
-    "birthday": Date("2000-01-01T00:00:00Z"),
-    "eventTime": DateTime("2024-06-15T14:30:00Z"),
-    "loginAt": Timestamp(1705312200),
+    "birthday": T1YType.date("2000-01-01T00:00:00Z"),
+    "eventTime": T1YType.dateTime("2024-06-15T14:30:00Z"),
+    "loginAt": T1YType.timestamp(1705312200),
 
     // Numeric types
-    "active": Boolean(true),
-    "quantity": Integer(42),
-    "bigNumber": Bigint(9007199254740991),
-    "rating": Float(4.5),
-    "preciseValue": Double(3.141592653589793),
+    "active": T1YType.boolean(true),
+    "quantity": T1YType.integer(42),
+    "bigNumber": T1YType.bigint(9007199254740991),
+    "rating": T1YType.float(4.5),
+    "preciseValue": T1YType.double(3.141592653589793),
 
     // Structured types
-    "tags": Array(["swift", "ios"]),
-    "metadata": Map(["theme": "dark", "lang": "en"]),
-    "history": MapArray([["action": "login"], ["action": "logout"]]),
+    "tags": T1YType.array(["swift", "ios"]),
+    "metadata": T1YType.map(["theme": "dark", "lang": "en"]),
+    "history": T1YType.mapArray([["action": "login"], ["action": "logout"]]),
 
     // Null values
-    "deletedAt": Null,    // server converts to nil
-    "middleName": None,   // server converts to nil
+    "deletedAt": T1YType.null,    // server converts to nil
+    "middleName": T1YType.none,   // server converts to nil
 
     // Server-time helpers
-    "customTimeAt": timeNow.Now(),       // server's time.Now()
-    "unixCreatedAt": timeNow.NowUnix(),  // server's time.Now().Unix()
+    "customTimeAt": T1YType.time.now(),       // server's time.Now()
+    "unixCreatedAt": T1YType.time.nowUnix(),  // server's time.Now().Unix()
 ])
 ```
 
@@ -290,26 +290,28 @@ When safe mode is enabled (via `isSafeMode: true` or auto-detected from `init()`
 
 ### Special Type Functions
 
-| Function                | Description                            |
-| ----------------------- | -------------------------------------- |
-| `ObjectID(_:)`          | Create ObjectID marker (24-char hex)   |
-| `Date(_:)`              | Create Date marker                     |
-| `DateTime(_:)`          | Create DateTime marker                 |
-| `Timestamp(_:)`         | Create Timestamp marker (Unix seconds) |
-| `Boolean(_:)`           | Create Boolean marker                  |
-| `Integer(_:)`           | Create Integer marker                  |
-| `Bigint(_:)`            | Create Bigint marker                   |
-| `Float(_:)`             | Create Float marker                    |
-| `Double(_:)`            | Create Double marker                   |
-| `Array(_:)`             | Create Array marker                    |
-| `Map(_:)`               | Create Map marker                      |
-| `MapArray(_:)`          | Create MapArray marker                 |
-| `Null` / `None` / `Nil` | Null value markers (converted to nil)  |
-| `Empty`                 | Empty value marker                     |
-| `Undefined`             | Undefined value marker                 |
-| `timeNow.Now()`         | Server time.Now() marker               |
-| `timeNow.NowUnix()`     | Server time.Now().Unix() marker        |
-| `timeNow.NowUnixNano()` | Server time.Now().UnixNano() marker    |
+All type markers are accessed through the `T1YType` namespace:
+
+| Function                     | Description                            |
+| ---------------------------- | -------------------------------------- |
+| `T1YType.objectID(_:)`       | Create ObjectID marker (24-char hex)   |
+| `T1YType.date(_:)`           | Create Date marker                     |
+| `T1YType.dateTime(_:)`       | Create DateTime marker                 |
+| `T1YType.timestamp(_:)`      | Create Timestamp marker (Unix seconds) |
+| `T1YType.boolean(_:)`        | Create Boolean marker                  |
+| `T1YType.integer(_:)`        | Create Integer marker                  |
+| `T1YType.bigint(_:)`         | Create Bigint marker                   |
+| `T1YType.float(_:)`          | Create Float marker                    |
+| `T1YType.double(_:)`         | Create Double marker                   |
+| `T1YType.array(_:)`          | Create Array marker                    |
+| `T1YType.map(_:)`            | Create Map marker                      |
+| `T1YType.mapArray(_:)`       | Create MapArray marker                 |
+| `T1YType.null` / `.none`     | Null value markers (converted to nil)  |
+| `T1YType.empty`              | Empty value marker                     |
+| `T1YType.undefined`          | Undefined value marker                 |
+| `T1YType.time.now()`         | Server time.Now() marker               |
+| `T1YType.time.nowUnix()`     | Server time.Now().Unix() marker        |
+| `T1YType.time.nowUnixNano()` | Server time.Now().UnixNano() marker    |
 
 ### Crypto Utilities
 

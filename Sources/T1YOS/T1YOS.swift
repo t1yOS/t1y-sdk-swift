@@ -180,6 +180,7 @@ public final class T1YOS: @unchecked Sendable {
     ///   - path: API path (e.g., /v5/classes/users).
     ///   - params: Request parameters/body.
     ///   - encryption: Override encryption (defaults to client.isSafeMode).
+    ///   - timeout: Request timeout in seconds (defaults to `config.requestTimeout`).
     /// - Returns: Response dictionary.
     ///
     /// - Throws: `T1YError` on API errors (non-2xx responses).
@@ -188,7 +189,8 @@ public final class T1YOS: @unchecked Sendable {
         method: HttpMethod,
         path: String,
         params: Any? = nil,
-        encryption: Bool? = nil
+        encryption: Bool? = nil,
+        timeout: TimeInterval? = nil
     ) async throws -> [String: Any] {
         return try await executeRequest(
             config: config,
@@ -196,7 +198,8 @@ public final class T1YOS: @unchecked Sendable {
                 method: method,
                 path: path,
                 params: params,
-                encryption: encryption
+                encryption: encryption,
+                timeout: timeout
             )
         )
     }
@@ -324,7 +327,7 @@ public final class DatabaseAccessor: @unchecked Sendable {
     /// - Returns: ObjectID marker string.
     /// - Throws: `ValidationError` if the string is not a valid ObjectID.
     public func toObjectID(_ id: String) throws -> String {
-        try ObjectID(id)
+        try T1YType.objectID(id)
     }
 
     /// Get all collections (tables) in the application's database.

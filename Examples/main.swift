@@ -38,7 +38,7 @@ struct T1YOSExample {
                 "email": "wwwanghua@outlook.com",
                 "age": 23,
                 "tags": ["developer", "tester"],
-                "customTimeAt": timeNow.Now(),
+                "customTimeAt": T1YType.time.now(),
             ])
             print("Document inserted successfully")
         } catch {

@@ -18,6 +18,8 @@ public struct T1YOSConfig: Sendable {
     public let timeFormat: String
     /// Time offset in seconds between client and server. Default: 0
     public let offset: Int
+    /// Request timeout in seconds. Default: 300 (5 minutes)
+    public let requestTimeout: TimeInterval
 
     public init(
         baseUrl: String = Constants.defaultBaseURL,
@@ -27,7 +29,8 @@ public struct T1YOSConfig: Sendable {
         version: Int = Constants.defaultVersion,
         isSafeMode: Bool = Constants.defaultSafeMode,
         timeFormat: String = Constants.defaultTimeFormat,
-        offset: Int = Constants.defaultOffset
+        offset: Int = Constants.defaultOffset,
+        requestTimeout: TimeInterval = Constants.requestTimeoutMs
     ) {
         self.baseUrl = baseUrl
         self.appId = appId
@@ -37,6 +40,7 @@ public struct T1YOSConfig: Sendable {
         self.isSafeMode = isSafeMode
         self.timeFormat = timeFormat
         self.offset = offset
+        self.requestTimeout = requestTimeout
     }
 }
 
@@ -50,6 +54,7 @@ final class InternalConfig: @unchecked Sendable {
     var isSafeMode: Bool
     let timeFormat: String
     var offset: Int
+    let requestTimeout: TimeInterval
 
     init(from config: T1YOSConfig) {
         self.baseUrl = config.baseUrl
@@ -60,6 +65,7 @@ final class InternalConfig: @unchecked Sendable {
         self.isSafeMode = config.isSafeMode
         self.timeFormat = config.timeFormat
         self.offset = config.offset
+        self.requestTimeout = config.requestTimeout
     }
 }
 

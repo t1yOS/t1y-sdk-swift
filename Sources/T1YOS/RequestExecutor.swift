@@ -132,9 +132,8 @@ func executeRequest(
         request.httpBody = bodyData
     }
 
-    // Set timeout
-    let timeoutMs = options.timeout ?? Constants.requestTimeoutMs
-    request.timeoutInterval = timeoutMs
+    // Set timeout: use per-request override, then config-level timeout, then constant default
+    request.timeoutInterval = options.timeout ?? config.requestTimeout
 
     // Execute request
     let (data, response): (Data, URLResponse)
