@@ -18,7 +18,7 @@
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/t1y-os/t1y-sdk-swift.git", from: "1.0.0")
+    .package(url: "https://github.com/t1yOS/t1y-sdk-swift.git", from: "1.0.0")
 ]
 ```
 
